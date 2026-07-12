@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Shalat Masjid Al-Musyawarah</title>
+  <!-- Google Fonts: Plus Jakarta Sans, Amiri (Arabic), Orbitron (Digital Clock) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=2.6">
+</head>
+<body class="theme-kiosk">
+
+  <div class="kiosk-container">
+    <!-- Top Header -->
+    <header class="kiosk-header">
+      <div class="header-left">
+        <div id="gregorianDate">Minggu, 3 Desember 2023</div>
+        <div id="hijriDate">20 Jumadil Awal 1445</div>
+      </div>
+      
+      <div class="header-center">
+        <h1 id="mosqueName">Masjid Al-Musyawarah</h1>
+        <p class="mosque-address" id="mosqueAddress">Jl. Raya Telukjambe, Timur Karawang - Jawa Barat</p>
+        <span class="status-indicator online" id="connectionStatus">
+          <span class="status-dot"></span>
+          <span class="status-text">Terkoneksi Internet</span>
+        </span>
+      </div>
+
+      <div class="header-right">
+        <div id="digitalClock">00:00:00</div>
+        <button id="btnHeaderSettings" class="header-settings-btn" title="Pengaturan Jadwal"><i data-lucide="settings"></i></button>
+      </div>
+    </header>
+
+    <!-- Center Hero Slide & Activities -->
+    <section class="kiosk-body">
+      <!-- Slide Carousel -->
+      <div class="carousel-container">
+        <div class="carousel-slides">
+          <div class="slide active">
+            <div class="slide-content">
+              <div class="arabic-verse">وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ</div>
+              <div class="verse-translation">"Dan dirikanlah shalat, tunaikanlah zakat dan ruku'lah beserta orang-orang yang ruku'." (QS. Al-Baqarah: 43)</div>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-content">
+              <div class="arabic-verse">إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ</div>
+              <div class="verse-translation">"Sesungguhnya shalat itu mencegah dari (perbuatan) keji dan mungkar." (QS. Al-Ankabut: 45)</div>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-content">
+              <div class="arabic-verse">يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ</div>
+              <div class="verse-translation">"Wahai orang-orang yang beriman! Mohonlah pertolongan (kepada Allah) dengan sabar dan shalat." (QS. Al-Baqarah: 153)</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Controls -->
+        <button class="carousel-control prev" id="prevSlide"><i data-lucide="chevron-left"></i></button>
+        <button class="carousel-control next" id="nextSlide"><i data-lucide="chevron-right"></i></button>
+      </div>
+
+      <!-- Mosque Activities Overlay Bar -->
+      <div class="activities-bar">
+        <div class="activities-title">
+          <span>Kegiatan</span>
+          <span>Masjid:</span>
+        </div>
+        <div class="activities-grid">
+          <div class="activity-col">
+            <div class="activity-name" id="activityName1">Kajian Tafsir Al-Qur'an</div>
+            <div class="activity-time" id="activityTime1">Sabtu, Ba'da Subuh s.d Selesai</div>
+          </div>
+          <div class="activity-col">
+            <div class="activity-name" id="activityName2">Kajian Fiqih Kontemporer</div>
+            <div class="activity-time" id="activityTime2">Ahad Pagi, 09.00 WIB s.d Selesai</div>
+          </div>
+          <div class="activity-col">
+            <div class="activity-name" id="activityName3">Tahsin & Tajwid Al-Qur'an</div>
+            <div class="activity-time" id="activityTime3">Selasa, Ba'da Maghrib s.d Isya</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Prayer Times -->
+    <footer class="kiosk-footer">
+      <div class="prayer-times-bar" id="prayerTimesBar">
+        <div class="prayer-col col-subuh" id="card-fajr">
+          <div class="col-name">Subuh</div>
+          <div class="col-time" id="time-fajr">--:--</div>
+        </div>
+        <div class="prayer-col col-terbit" id="card-sunrise">
+          <div class="col-name">Terbit</div>
+          <div class="col-time" id="time-sunrise">--:--</div>
+        </div>
+        <div class="prayer-col col-dzuhur" id="card-dhuhr">
+          <div class="col-name">Dzuhur</div>
+          <div class="col-time" id="time-dhuhr">--:--</div>
+        </div>
+        <div class="prayer-col col-ashar" id="card-asr">
+          <div class="col-name">Ashar</div>
+          <div class="col-time" id="time-asr">--:--</div>
+        </div>
+        <div class="prayer-col col-maghrib" id="card-maghrib">
+          <div class="col-name">Maghrib</div>
+          <div class="col-time" id="time-maghrib">--:--</div>
+        </div>
+        <div class="prayer-col col-isya" id="card-isha">
+          <div class="col-name">Isya</div>
+          <div class="col-time" id="time-isha">--:--</div>
+        </div>
+      </div>
+      
+      <!-- Scrolling Text Marquee -->
+      <div class="marquee-bar">
+        <div class="marquee-content" id="marqueeText">
+          <span>Selamat datang di Masjid Al-Musyawarah Telukjambe Karawang</span>
+          <span class="star">★</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating Settings Controls -->
+  <div class="floating-controls">
+    <button id="btnSettingsToggle" class="floating-btn" title="Pengaturan Kiosk"><i data-lucide="settings"></i></button>
+    <button id="btnGeolocate" class="floating-btn" title="Deteksi GPS"><i data-lucide="locate"></i></button>
+  </div>
+
+  <!-- Settings Panel overlay -->
+  <section class="settings-panel card hidden" id="settingsPanel">
+    <div class="settings-header">
+      <h3><i data-lucide="sliders"></i> Pengaturan Kiosk</h3>
+      <button id="btnCloseSettings" class="icon-btn"><i data-lucide="x"></i></button>
+    </div>
+    
+    <div class="settings-body">
+      <!-- Column 1: General & Location Settings -->
+      <div class="settings-column">
+        <!-- Mosque Identity -->
+        <div class="setting-group">
+          <label><i data-lucide="home"></i> Identitas Masjid</label>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.2rem;">
+            <input type="text" id="inputMosqueName" class="settings-input" placeholder="Nama Masjid (misal: Masjid Al-Musyawarah)">
+            <input type="text" id="inputMosqueAddress" class="settings-input" placeholder="Alamat Masjid (misal: Jl. Raya Telukjambe)">
+          </div>
+        </div>
+
+        <!-- Wi-Fi Connection -->
+        <div class="setting-group">
+          <label><i data-lucide="wifi"></i> Koneksi Wi-Fi</label>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.2rem;">
+            <select id="wifiNetworkSelect" style="width: 100%;">
+              <option value="Masjid_AlMusyawarah_HighSpeed">Masjid_AlMusyawarah_HighSpeed</option>
+              <option value="Indihome-Musyawarah">Indihome-Musyawarah</option>
+              <option value="Hotspot_Kiosk_Jadwal">Hotspot_Kiosk_Jadwal</option>
+              <option value="custom">-- Hubungkan Manual (Ketik SSID) --</option>
+            </select>
+            <input type="text" id="wifiManualInput" class="settings-input hidden" placeholder="Masukkan SSID Wi-Fi Anda..." style="margin-top: 0.2rem;">
+            <input type="password" id="wifiPasswordInput" class="settings-input" placeholder="Masukkan Kata Sandi Wi-Fi..." style="margin-top: 0.2rem;">
+            <button id="btnConnectWifi" class="btn btn-secondary" style="background: var(--color-gold); color: #000; font-weight: 700; border: none; justify-content: center; padding: 0.65rem; margin-top: 0.2rem; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: background 0.3s ease; width: 100%;">
+              Hubungkan
+            </button>
+          </div>
+        </div>
+
+        <!-- Search City -->
+        <div class="setting-group">
+          <label for="citySearch"><i data-lucide="search"></i> Cari Kota / Daerah</label>
+          <div class="search-box">
+            <input type="text" id="citySearch" placeholder="Ketik nama kota... (misal: Bandung)">
+            <button id="btnSearchCity" class="search-btn"><i data-lucide="arrow-right"></i></button>
+          </div>
+          <p class="setting-note">Lokasi: <span id="currentLocationName">Telukjambe, Karawang</span></p>
+        </div>
+
+        <!-- Popular Cities Dropdown -->
+        <div class="setting-group">
+          <label for="popularCitySelect"><i data-lucide="map"></i> Pilih Kota Populer</label>
+          <select id="popularCitySelect">
+            <option value="">-- Pilih Kota --</option>
+            <option value="Karawang">Karawang</option>
+            <option value="Jakarta">Jakarta</option>
+            <option value="Bandung">Bandung</option>
+            <option value="Surabaya">Surabaya</option>
+            <option value="Medan">Medan</option>
+            <option value="Makassar">Makassar</option>
+            <option value="Yogyakarta">Yogyakarta</option>
+            <option value="Semarang">Semarang</option>
+          </select>
+        </div>
+
+        <!-- Adhan Voice -->
+        <div class="setting-group">
+          <label for="adhanSelect"><i data-lucide="volume-2"></i> Pilihan Suara Adzan</label>
+          <select id="adhanSelect">
+            <option value="makkah">Makkah (Masjidil Haram)</option>
+            <option value="madinah">Madinah (Masjid Nabawi)</option>
+            <option value="aqsa">Al-Aqsa</option>
+            <option value="egypt">Mesir (Suara Merdu)</option>
+          </select>
+        </div>
+
+        <!-- Audio controls -->
+        <div class="setting-group audio-controls">
+          <button id="btnPlayTest" class="btn btn-secondary">
+            <i data-lucide="play"></i> Tes Suara
+          </button>
+          <div class="volume-slider">
+            <i data-lucide="volume-1"></i>
+            <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="0.8">
+          </div>
+        </div>
+
+        <!-- Calculation Method -->
+        <div class="setting-group">
+          <label for="methodSelect"><i data-lucide="calculator"></i> Metode Perhitungan</label>
+          <select id="methodSelect">
+            <option value="20">Kemenag RI / MABIMS</option>
+            <option value="3">Muslim World League (MWL)</option>
+            <option value="2">Islamic Society of North America (ISNA)</option>
+            <option value="5">Egyptian General Authority of Survey</option>
+            <option value="4">Umm Al-Qura University, Makkah</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Column 2: Iqomah, Activities & Running Text Settings -->
+      <div class="settings-column">
+        <!-- Jeda Iqomah Settings -->
+        <div class="setting-group">
+          <label><i data-lucide="clock-alert"></i> Jeda Waktu Iqomah (Menit)</label>
+          <div class="iqomah-settings-grid">
+            <div class="iqomah-input-col">
+              <label for="iqomahFajr">Subuh</label>
+              <input type="number" id="iqomahFajr" min="1" max="30" value="12">
+            </div>
+            <div class="iqomah-input-col">
+              <label for="iqomahDhuhr">Dzuhur</label>
+              <input type="number" id="iqomahDhuhr" min="1" max="30" value="10">
+            </div>
+            <div class="iqomah-input-col">
+              <label for="iqomahAsr">Ashar</label>
+              <input type="number" id="iqomahAsr" min="1" max="30" value="10">
+            </div>
+            <div class="iqomah-input-col">
+              <label for="iqomahMaghrib">Maghrib</label>
+              <input type="number" id="iqomahMaghrib" min="1" max="30" value="8">
+            </div>
+            <div class="iqomah-input-col">
+              <label for="iqomahIsha">Isya</label>
+              <input type="number" id="iqomahIsha" min="1" max="30" value="10">
+            </div>
+          </div>
+        </div>
+
+        <!-- Mosque Activities Settings -->
+        <div class="setting-group">
+          <label><i data-lucide="calendar"></i> Kegiatan Masjid</label>
+          <div class="activity-settings-container" style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.5rem;">
+            <!-- Activity 1 -->
+            <div class="activity-settings-row" style="background: rgba(255, 255, 255, 0.03); padding: 0.5rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 0.35rem;">
+              <span style="font-size: 0.95rem; font-weight: 700; color: var(--color-gold);">Kegiatan 1</span>
+              <input type="text" id="actName1" class="settings-input" placeholder="Nama Kajian 1">
+              <input type="text" id="actTime1" class="settings-input" placeholder="Jadwal/Waktu Kajian 1">
+            </div>
+            <!-- Activity 2 -->
+            <div class="activity-settings-row" style="background: rgba(255, 255, 255, 0.03); padding: 0.5rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 0.35rem;">
+              <span style="font-size: 0.95rem; font-weight: 700; color: var(--color-gold);">Kegiatan 2</span>
+              <input type="text" id="actName2" class="settings-input" placeholder="Nama Kajian 2">
+              <input type="text" id="actTime2" class="settings-input" placeholder="Jadwal/Waktu Kajian 2">
+            </div>
+            <!-- Activity 3 -->
+            <div class="activity-settings-row" style="background: rgba(255, 255, 255, 0.03); padding: 0.5rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 0.35rem;">
+              <span style="font-size: 0.95rem; font-weight: 700; color: var(--color-gold);">Kegiatan 3</span>
+              <input type="text" id="actName3" class="settings-input" placeholder="Nama Kajian 3">
+              <input type="text" id="actTime3" class="settings-input" placeholder="Jadwal/Waktu Kajian 3">
+            </div>
+          </div>
+        </div>
+
+        <!-- Running Text Settings -->
+        <div class="setting-group">
+          <label for="marqueeInput"><i data-lucide="message-square"></i> Teks Berjalan (Marquee)</label>
+          <textarea id="marqueeInput" class="settings-input" rows="3" style="resize: vertical; width: 100%; height: auto; min-height: 80px; box-sizing: border-box;" placeholder="Ketik teks pengumuman di sini..."></textarea>
+        </div>
+
+        <!-- Force Sync Button -->
+        <div class="setting-group" style="margin-top: 1.25rem;">
+          <button id="btnForceSync" class="btn btn-secondary" style="background: var(--color-gold); color: #000; font-weight: 700; width: 100%; justify-content: center; padding: 0.65rem; border-radius: 12px; border: none; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: background 0.3s ease;">
+            <i data-lucide="refresh-cw"></i> Sinkronisasi Internet
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Audio Element for Adhan -->
+  <audio id="adhanAudio" preload="auto"></audio>
+
+  <!-- Fullscreen Iqomah Countdown Overlay -->
+  <div id="iqomahOverlay" class="iqomah-overlay hidden">
+    <div class="iqomah-card">
+      <div class="iqomah-mosque-logo">
+        <img src="assets/logo.png" alt="Logo Masjid">
+      </div>
+      <h2 class="iqomah-title">Menuju Iqomah</h2>
+      <h3 id="iqomahPrayerName" class="iqomah-prayer-name">Subuh</h3>
+      <div id="iqomahTimer" class="iqomah-timer">10:00</div>
+      <p class="iqomah-instruction">Luruskan dan rapatkan shaf shalat berjamaah</p>
+      <button id="btnSkipIqomah" class="btn btn-skip-iqomah">Lewati Jeda</button>
+    </div>
+  </div>
+
+  <!-- Lucide Icons initialization script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+    });
+  </script>
+  <!-- Application JS -->
+  <script src="app.js?v=2.7"></script>
+</body>
+</html>

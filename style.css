@@ -1,0 +1,931 @@
+/* ==========================================
+   KIOSK TV DESIGN SYSTEM & VARIABLES
+   ========================================== */
+:root {
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+  --font-arabic: 'Amiri', serif;
+  --font-digital: 'Orbitron', sans-serif;
+
+  /* Reference Colors for Prayer Columns */
+  --color-subuh: #e1524d;    /* Coral Red */
+  --color-terbit: #5b6368;   /* Slate Grey */
+  --color-dzuhur: #0a9598;   /* Teal Cyan */
+  --color-ashar: #4aa049;    /* Emerald Green */
+  --color-maghrib: #ee9f1e;  /* Amber Orange */
+  --color-isya: #bd2b64;     /* Magenta Pink */
+
+  --color-text-main: #ffffff;
+  --color-text-muted: #cbd5e1;
+  --color-gold: #ffea00;      /* Bright Yellow for TV readability */
+}
+
+/* Base resets for fullscreen TV display */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.theme-kiosk {
+  font-family: var(--font-main);
+  background-color: #000000;
+  color: var(--color-text-main);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================
+   KIOSK GRID CONTAINER
+   ========================================== */
+.kiosk-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ==========================================
+   TOP BAR (HEADER) STYLE
+   ========================================== */
+.kiosk-header {
+  height: 12vh;
+  background-color: #0f111a;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+  display: grid;
+  grid-template-columns: 25% 50% 25%;
+  align-items: center;
+  padding: 0.5rem 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#gregorianDate {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  letter-spacing: -0.2px;
+}
+
+#hijriDate {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-top: 0.65rem;
+}
+
+.header-center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.header-center h1 {
+  font-size: 1.95rem;
+  font-weight: 900;
+  color: var(--color-gold);
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(255, 234, 0, 0.2);
+}
+
+.mosque-address {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin-top: 0.2rem;
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 100px;
+  margin-top: 0.4rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+
+.status-indicator.online {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.status-indicator.offline {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.status-indicator.online .status-dot {
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.header-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-settings-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.header-settings-btn:hover {
+  background: var(--color-gold);
+  color: #000000;
+  border-color: var(--color-gold);
+  transform: rotate(30deg);
+}
+
+.header-settings-btn i {
+  width: 20px;
+  height: 20px;
+}
+
+#digitalClock {
+  font-family: var(--font-digital);
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  text-shadow: 0 0 10px rgba(255, 234, 0, 0.3);
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   CENTER SECTION (CAROUSEL & ACTIVITIES)
+   ========================================== */
+.kiosk-body {
+  flex-grow: 1;
+  height: 73vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #000000;
+}
+
+/* Carousel Styles */
+.carousel-container {
+  flex-grow: 1;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-slides {
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.slide-content {
+  text-align: center;
+  max-width: 80%;
+  color: #ffffff;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2rem;
+  border-radius: 16px;
+  backdrop-filter: blur(4px);
+}
+
+.arabic-verse {
+  font-family: var(--font-arabic);
+  font-size: 2.75rem;
+  line-height: 1.8;
+  color: #ffffff;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+}
+
+.verse-translation {
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.6;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Navigation Controls (Hidden by default, visible on hover if mouse is active) */
+.carousel-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0.1;
+  transition: opacity 0.3s ease;
+}
+
+.carousel-container:hover .carousel-control {
+  opacity: 0.8;
+}
+
+.carousel-control:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.carousel-control.prev { left: 20px; }
+.carousel-control.next { right: 20px; }
+
+/* Activities Bar */
+.activities-bar {
+  height: 12vh;
+  background: rgba(15, 17, 26, 0.9);
+  border-top: 2px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  z-index: 5;
+}
+
+.activities-title {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+  border-right: 3px solid var(--color-gold);
+  padding-right: 1.5rem;
+  line-height: 1.2;
+}
+
+.activities-grid {
+  flex-grow: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding-left: 2rem;
+  gap: 2rem;
+}
+
+.activity-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.activity-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-gold);
+}
+
+.activity-time {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ==========================================
+   BOTTOM SECTION (PRAYER GRID & TICKER)
+   ========================================== */
+.kiosk-footer {
+  height: 15vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #000000;
+  z-index: 10;
+}
+
+.prayer-times-bar {
+  display: flex;
+  width: 100%;
+  height: 68%;
+}
+
+.prayer-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+/* Background Colors matching reference image */
+.col-subuh { background-color: var(--color-subuh); }
+.col-terbit { background-color: var(--color-terbit); }
+.col-dzuhur { background-color: var(--color-dzuhur); }
+.col-ashar { background-color: var(--color-ashar); }
+.col-maghrib { background-color: var(--color-maghrib); }
+.col-isya { background-color: var(--color-isya); }
+
+.col-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.col-time {
+  font-size: 2.1rem;
+  font-weight: 900;
+  margin-top: 0.1rem;
+}
+
+/* Active Highlight pulse */
+.prayer-col.active {
+  box-shadow: inset 0 0 0 5px #ffffff, 0 0 20px rgba(255, 255, 255, 0.4);
+  z-index: 5;
+}
+
+.prayer-col.active::after {
+  content: 'AKTIF';
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 0.6rem;
+  font-weight: 900;
+  background: #ffffff;
+  color: #000000;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+
+/* Marquee Running Text */
+.marquee-bar {
+  height: 32%;
+  background-color: #000000;
+  border-top: 1px solid #1f2937;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-content {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+  animation: scroll-marquee 30s linear infinite;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.marquee-content span {
+  display: inline-block;
+  padding: 0 1rem;
+}
+
+.marquee-content .star {
+  color: var(--color-gold);
+  font-size: 1.2rem;
+}
+
+@keyframes scroll-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ==========================================
+   FLOATING CONTROLS & SETTINGS OVERLAY
+   ========================================== */
+.floating-controls {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 100;
+  opacity: 0.1;
+  transition: opacity 0.3s ease;
+}
+
+.floating-controls:hover {
+  opacity: 0.9;
+}
+
+.floating-btn {
+  background: rgba(15, 17, 26, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.floating-btn:hover {
+  background: var(--color-gold);
+  color: #000000;
+  border-color: var(--color-gold);
+}
+
+.floating-btn i {
+  width: 18px;
+  height: 18px;
+}
+
+/* Kiosk Settings overlay */
+.settings-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 850px;
+  max-width: 95vw;
+  max-height: 90vh;
+  background: rgba(15, 17, 26, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  padding: 1.75rem;
+  z-index: 200;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-body {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 0.5rem;
+}
+
+.settings-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.settings-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+}
+
+.settings-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+.settings-body::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+.settings-panel.hidden {
+  display: none;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.settings-header h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.settings-header h3 i {
+  color: var(--color-gold);
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.settings-body {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+}
+
+.settings-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+.setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.setting-group label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.search-box {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-box input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  color: #ffffff;
+  font-family: var(--font-main);
+  font-size: 1.05rem;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--color-gold);
+}
+
+.settings-input {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  color: #ffffff;
+  font-family: var(--font-main);
+  font-size: 1.05rem;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.settings-input:focus {
+  border-color: var(--color-gold);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+textarea.settings-input {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.search-btn {
+  background: var(--color-gold);
+  border: none;
+  color: #000000;
+  width: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.setting-note {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin-top: 0.2rem;
+}
+
+#currentLocationName {
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+select {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  color: #ffffff;
+  font-family: var(--font-main);
+  font-size: 1.05rem;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 14px;
+}
+
+.audio-controls {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.volume-slider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.volume-slider input[type="range"] {
+  width: 75px;
+  accent-color: var(--color-gold);
+  cursor: pointer;
+}
+
+.adjustment-badge {
+  background: rgba(255, 234, 0, 0.15);
+  color: var(--color-gold);
+  border: 1px solid rgba(255, 234, 0, 0.3);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+}
+
+/* ==========================================
+   TV SCREEN RESPONSIVENESS OVERRIDES
+   ========================================== */
+@media (max-height: 500px) {
+  .arabic-verse { font-size: 1.8rem; line-height: 1.5; }
+  .verse-translation { font-size: 1rem; }
+  .col-time { font-size: 1.6rem; }
+  .col-name { font-size: 0.95rem; }
+}
+
+/* Iqomah Settings Grid */
+.iqomah-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.iqomah-input-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.4rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.iqomah-input-col label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.iqomah-input-col input {
+  width: 100%;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: var(--color-gold);
+  font-weight: 700;
+  padding: 0.25rem 0.1rem;
+  font-size: 1.15rem;
+}
+
+.iqomah-input-col input:focus {
+  outline: none;
+  border-color: var(--color-gold);
+}
+
+/* Iqomah Countdown Overlay */
+.iqomah-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle, rgba(10, 25, 20, 0.98) 0%, rgba(2, 8, 6, 0.99) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.iqomah-overlay:not(.hidden) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.iqomah-card {
+  text-align: center;
+  max-width: 600px;
+  width: 90%;
+  padding: 3rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 234, 0, 0.15);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(255, 234, 0, 0.03);
+  backdrop-filter: blur(10px);
+  animation: scale-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scale-up {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.iqomah-mosque-logo img {
+  height: 80px;
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 10px rgba(255, 234, 0, 0.2));
+}
+
+.iqomah-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.iqomah-prayer-name {
+  font-size: 2.75rem;
+  font-weight: 900;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 15px rgba(255, 234, 0, 0.3);
+}
+
+.iqomah-timer {
+  font-family: var(--font-digital);
+  font-size: 8.5rem;
+  font-weight: 700;
+  color: #ff3b30;
+  text-shadow: 0 0 20px rgba(255, 59, 48, 0.4);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.iqomah-instruction {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #e5e5ea;
+  margin-bottom: 2.5rem;
+  font-style: italic;
+}
+
+.btn-skip-iqomah {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 0.75rem 2.25rem;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-skip-iqomah:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+/* Waktunya Shalat Overlay style */
+.iqomah-timer.sholat-time {
+  font-family: var(--font-main);
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #10b981;
+  text-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+  animation: pulse-glow 1.5s infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(0.98); opacity: 0.9; }
+  100% { transform: scale(1.02); opacity: 1; }
+}
+
+/* Responsive Landscape Settings Panel */
+@media (max-width: 880px) {
+  .settings-panel {
+    width: 420px;
+    max-height: 85vh;
+  }
+  .settings-body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+}
