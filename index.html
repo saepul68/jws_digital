@@ -4,12 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jadwal Shalat Masjid Al-Musyawarah</title>
-  <!-- Google Fonts: Plus Jakarta Sans, Amiri (Arabic), Orbitron (Digital Clock) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Local copy (offline support) -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <!-- Lucide Icons: Local copy (offline support) -->
+  <script src="assets/js/lucide.min.js"></script>
   <!-- Application Stylesheet -->
   <link rel="stylesheet" href="style.css?v=2.6">
 </head>
@@ -199,6 +197,21 @@
           </select>
         </div>
 
+        <!-- Adzan ON / OFF Toggle -->
+        <div class="setting-group">
+          <label><i data-lucide="bell"></i> Suara Adzan</label>
+          <div class="adzan-toggle-row">
+            <span class="adzan-toggle-label" id="adhanToggleLabel">Aktif</span>
+            <label class="toggle-switch" for="adhanToggle" title="Aktifkan / Matikan suara adzan">
+              <input type="checkbox" id="adhanToggle" checked>
+              <span class="toggle-track">
+                <span class="toggle-thumb"></span>
+              </span>
+            </label>
+          </div>
+          <p class="setting-note" id="adhanToggleNote">Suara adzan akan berbunyi saat waktu shalat tiba.</p>
+        </div>
+
         <!-- Adhan Voice -->
         <div class="setting-group">
           <label for="adhanSelect"><i data-lucide="volume-2"></i> Pilihan Suara Adzan</label>
@@ -318,6 +331,28 @@
       <div id="iqomahTimer" class="iqomah-timer">10:00</div>
       <p class="iqomah-instruction">Luruskan dan rapatkan shaf shalat berjamaah</p>
       <button id="btnSkipIqomah" class="btn btn-skip-iqomah">Lewati Jeda</button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Sholat Berjamaah Notification Overlay -->
+  <div id="jamaahOverlay" class="jamaah-overlay hidden">
+    <div class="jamaah-particles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="jamaah-card">
+      <div class="jamaah-mosque-logo">
+        <img src="assets/logo.png" alt="Logo Masjid">
+      </div>
+      <div class="jamaah-arabic">صَلَاةُ الْجَمَاعَةِ</div>
+      <h2 class="jamaah-title">SHOLAT BERJAMAAH</h2>
+      <h3 id="jamaahPrayerName" class="jamaah-prayer-name">Subuh</h3>
+      <p class="jamaah-instruction">Segera menuju shaf &mdash; luruskan dan rapatkan barisan</p>
+      <div class="jamaah-countdown-wrap">
+        <span class="jamaah-countdown-label">Layar kembali dalam</span>
+        <span id="jamaahCountdown" class="jamaah-countdown">10:00</span>
+      </div>
+      <button id="btnSkipJamaah" class="btn btn-skip-jamaah">Tutup</button>
     </div>
   </div>
 

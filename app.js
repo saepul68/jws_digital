@@ -62,6 +62,7 @@ let state = {
   method: parseInt(localStorage.getItem("method")) || DEFAULT_METHOD,
   selectedAdhan: localStorage.getItem("selectedAdhan") || "makkah",
   volume: parseFloat(localStorage.getItem("volume")) || 0.8,
+  adhanEnabled: localStorage.getItem("adhanEnabled") !== "false", // default ON
   timings: null,
   fetchedDateString: "", // Date string when times were fetched (for auto-updating)
   hijriDate: "",
@@ -80,6 +81,8 @@ let state = {
   iqomahActive: false,
   iqomahTimerId: null,
   iqomahOverlayTimeoutId: null,
+  jamaahTimerId: null,
+  jamaahActive: false,
   activities: [
     {
       name: localStorage.getItem("act_name_1") || "Kajian Tafsir Al-Qur'an",
@@ -125,6 +128,7 @@ const btnPlayTest = document.getElementById("btnPlayTest");
 const volumeControl = document.getElementById("volumeControl");
 const adhanAudio = document.getElementById("adhanAudio");
 const btnForceSync = document.getElementById("btnForceSync");
+const adhanToggle = document.getElementById("adhanToggle");
 
 // ==========================================
 // INITIALIZATION
@@ -149,6 +153,12 @@ function init() {
 
   // Sync Iqomah settings to inputs
   document.getElementById("iqomahFajr").value = state.iqomahDelays.Fajr;
+
+  // Sync adhan toggle state
+  if (adhanToggle) {
+    adhanToggle.checked = state.adhanEnabled;
+    applyAdhanToggleUI(state.adhanEnabled);
+  }
   document.getElementById("iqomahDhuhr").value = state.iqomahDelays.Dhuhr;
   document.getElementById("iqomahAsr").value = state.iqomahDelays.Asr;
   document.getElementById("iqomahMaghrib").value = state.iqomahDelays.Maghrib;
@@ -259,6 +269,18 @@ function init() {
 
   btnPlayTest.addEventListener("click", toggleTestAdhan);
 
+  // Adzan ON/OFF toggle listener
+  if (adhanToggle) {
+    adhanToggle.addEventListener("change", () => {
+      state.adhanEnabled = adhanToggle.checked;
+      localStorage.setItem("adhanEnabled", state.adhanEnabled);
+      applyAdhanToggleUI(state.adhanEnabled);
+      if (!state.adhanEnabled && state.adhanPlaying) {
+        stopAdzan();
+      }
+    });
+  }
+
   // Bind change listeners to Iqomah inputs
   ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach(prayer => {
     const inputEl = document.getElementById(`iqomah${prayer}`);
@@ -272,12 +294,20 @@ function init() {
     }
   });
 
-  // Skip Iqomah click
+  // Skip Iqomah click (skip = lewati jeda, TIDAK munculkan notif jamaah)
   const btnSkipIqomah = document.getElementById("btnSkipIqomah");
   if (btnSkipIqomah) {
     btnSkipIqomah.addEventListener("click", () => {
-      closeIqomah();
+      closeIqomah(false); // false = skip, jangan tampilkan jamaah
       stopAdzan();
+    });
+  }
+
+  // Skip Jamaah click
+  const btnSkipJamaah = document.getElementById("btnSkipJamaah");
+  if (btnSkipJamaah) {
+    btnSkipJamaah.addEventListener("click", () => {
+      closeJamaah();
     });
   }
 
@@ -717,6 +747,45 @@ function updateBodyTheme(prayerKey) {
 }
 
 // ==========================================
+// ADHAN ON/OFF TOGGLE UI HELPER
+// ==========================================
+function applyAdhanToggleUI(enabled) {
+  const label     = document.getElementById('adhanToggleLabel');
+  const note      = document.getElementById('adhanToggleNote');
+  const toggleRow = document.querySelector('.adzan-toggle-row');
+  const adhanVoiceGroup   = adhanSelect ? adhanSelect.closest('.setting-group') : null;
+  const audioControlGroup = btnPlayTest  ? btnPlayTest.closest('.setting-group')  : null;
+
+  if (label) {
+    label.textContent = enabled ? 'Aktif' : 'Mati';
+    label.style.color = enabled ? '#22c55e' : 'rgba(255,255,255,0.35)';
+  }
+
+  if (note) {
+    note.textContent = enabled
+      ? 'Suara adzan akan berbunyi saat waktu shalat tiba.'
+      : 'Suara adzan dimatikan. Overlay iqomah tetap berjalan.';
+    note.style.color = enabled ? '' : '#f87171';
+  }
+
+  if (toggleRow) {
+    toggleRow.style.borderColor = enabled
+      ? 'rgba(34, 197, 94, 0.35)'
+      : 'rgba(255,255,255,0.08)';
+  }
+
+  // Dim the voice selector & volume/play controls when OFF
+  [adhanVoiceGroup, audioControlGroup].forEach(grp => {
+    if (!grp) return;
+    if (enabled) {
+      grp.classList.remove('adhan-muted');
+    } else {
+      grp.classList.add('adhan-muted');
+    }
+  });
+}
+
+// ==========================================
 // ADHAN AUDIO CONTROLLER & IQOMAH COUNTDOWN
 // ==========================================
 function triggerAdzan(prayerKey, prayerLabel) {
@@ -728,6 +797,11 @@ function triggerAdzan(prayerKey, prayerLabel) {
 }
 
 function playAdzan() {
+  // Respect the ON/OFF toggle — skip play if adhan is disabled
+  if (!state.adhanEnabled) {
+    console.log("Adzan dimatikan (OFF) — tidak diputar.");
+    return;
+  }
   adhanAudio.src = ADHAN_SOURCES[state.selectedAdhan];
   adhanAudio.volume = state.volume;
   adhanAudio.play()
@@ -758,6 +832,7 @@ function toggleTestAdhan() {
 }
 
 function startIqomahCountdown(prayerKey, prayerLabel) {
+  // Clear any existing iqomah timers
   if (state.iqomahTimerId) {
     clearInterval(state.iqomahTimerId);
     state.iqomahTimerId = null;
@@ -794,24 +869,22 @@ function startIqomahCountdown(prayerKey, prayerLabel) {
     if (remainingSeconds < 0) {
       clearInterval(state.iqomahTimerId);
       state.iqomahTimerId = null;
-
       stopAdzan();
 
-      // Show "Waktunya Shalat"
-      timerDisplay.textContent = "WAKTUNYA SHALAT";
-      timerDisplay.classList.add("sholat-time");
-
-      // Keep screen active for 20 seconds, then hide
-      state.iqomahOverlayTimeoutId = setTimeout(() => {
-        closeIqomah();
-      }, 20000);
+      // Tutup overlay iqomah, lalu tampilkan notifikasi sholat berjamaah
+      closeIqomah(true, prayerLabel);
     } else {
       updateDisplay();
     }
   }, 1000);
 }
 
-function closeIqomah() {
+/**
+ * Tutup overlay iqomah.
+ * @param {boolean} showJamaah - Jika true, tampilkan notifikasi sholat berjamaah setelahnya.
+ * @param {string}  prayerLabel - Nama shalat untuk ditampilkan di overlay jamaah.
+ */
+function closeIqomah(showJamaah = false, prayerLabel = '') {
   if (state.iqomahTimerId) {
     clearInterval(state.iqomahTimerId);
     state.iqomahTimerId = null;
@@ -822,6 +895,80 @@ function closeIqomah() {
   }
   state.iqomahActive = false;
   const overlay = document.getElementById("iqomahOverlay");
+  if (overlay) {
+    overlay.classList.add("hidden");
+  }
+
+  // Setelah overlay iqomah tutup (fade 600ms), tampilkan notifikasi jamaah
+  if (showJamaah && prayerLabel) {
+    setTimeout(() => {
+      showJamaahNotification(prayerLabel);
+    }, 650);
+  }
+}
+
+// ==========================================
+// SHOLAT BERJAMAAH NOTIFICATION
+// ==========================================
+const JAMAAH_DISPLAY_SECONDS = 10 * 60; // 10 menit
+
+function showJamaahNotification(prayerLabel) {
+  // Clear any existing jamaah timer
+  if (state.jamaahTimerId) {
+    clearInterval(state.jamaahTimerId);
+    state.jamaahTimerId = null;
+  }
+
+  const overlay        = document.getElementById("jamaahOverlay");
+  const prayerNameEl   = document.getElementById("jamaahPrayerName");
+  const countdownEl    = document.getElementById("jamaahCountdown");
+
+  if (!overlay || !prayerNameEl || !countdownEl) return;
+
+  // Set prayer name
+  prayerNameEl.textContent = prayerLabel;
+
+  // Reset & show overlay
+  state.jamaahActive = true;
+  overlay.classList.remove("hidden");
+
+  // Reinitialise the card animation on every show
+  const card = overlay.querySelector(".jamaah-card");
+  if (card) {
+    card.style.animation = "none";
+    void card.offsetWidth; // force reflow
+    card.style.animation = "";
+  }
+
+  let remaining = JAMAAH_DISPLAY_SECONDS;
+
+  const updateCountdown = () => {
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    countdownEl.textContent = `${m}:${s}`;
+  };
+
+  updateCountdown();
+
+  state.jamaahTimerId = setInterval(() => {
+    remaining--;
+    if (remaining < 0) {
+      clearInterval(state.jamaahTimerId);
+      state.jamaahTimerId = null;
+      closeJamaah();
+    } else {
+      updateCountdown();
+    }
+  }, 1000);
+}
+
+function closeJamaah() {
+  if (state.jamaahTimerId) {
+    clearInterval(state.jamaahTimerId);
+    state.jamaahTimerId = null;
+  }
+  state.jamaahActive = false;
+  const overlay = document.getElementById("jamaahOverlay");
   if (overlay) {
     overlay.classList.add("hidden");
   }

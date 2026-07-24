@@ -712,6 +712,84 @@ select {
   border-radius: 12px;
 }
 
+/* ---- Adzan ON/OFF Toggle ---- */
+.adzan-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 0.55rem 0.85rem;
+  margin-top: 0.4rem;
+}
+
+.adzan-toggle-label {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+/* Toggle pill switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toggle-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0; height: 0;
+}
+
+.toggle-track {
+  display: block;
+  width: 52px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 28px;
+  position: relative;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+}
+
+.toggle-switch input:checked + .toggle-track {
+  background: #22c55e;
+  border-color: #16a34a;
+}
+
+.toggle-switch input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(24px);
+  background: #ffffff;
+}
+
+/* OFF state — mute icon color & dim dependent controls */
+.adzan-disabled .adzan-toggle-label {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.setting-group.adhan-muted select,
+.setting-group.adhan-muted input[type="range"],
+.setting-group.adhan-muted button {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+
+
 .btn-secondary {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -929,3 +1007,215 @@ select {
     overflow-y: auto;
   }
 }
+
+/* ============================================================
+   SHOLAT BERJAMAAH NOTIFICATION OVERLAY
+   ============================================================ */
+.jamaah-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: radial-gradient(ellipse at center,
+    rgba(10, 22, 10, 0.97) 0%,
+    rgba(4, 12, 4, 0.99) 60%,
+    rgba(2, 6, 2, 1) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  overflow: hidden;
+}
+
+.jamaah-overlay:not(.hidden) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Floating light particle background */
+.jamaah-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.jamaah-particles span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 210, 0, 0.55), transparent 70%);
+  animation: jamaah-float linear infinite;
+  opacity: 0;
+}
+.jamaah-particles span:nth-child(1)  { width: 180px; height: 180px; left: 5%;  top: 15%; animation-duration: 14s; animation-delay: 0s;    }
+.jamaah-particles span:nth-child(2)  { width: 120px; height: 120px; left: 80%; top: 10%; animation-duration: 18s; animation-delay: 2s;    }
+.jamaah-particles span:nth-child(3)  { width: 200px; height: 200px; left: 50%; top: 70%; animation-duration: 16s; animation-delay: 1s;    }
+.jamaah-particles span:nth-child(4)  { width: 90px;  height: 90px;  left: 20%; top: 80%; animation-duration: 12s; animation-delay: 3s;    }
+.jamaah-particles span:nth-child(5)  { width: 150px; height: 150px; left: 70%; top: 60%; animation-duration: 20s; animation-delay: 0.5s;  }
+.jamaah-particles span:nth-child(6)  { width: 80px;  height: 80px;  left: 35%; top: 5%;  animation-duration: 11s; animation-delay: 4s;    }
+.jamaah-particles span:nth-child(7)  { width: 110px; height: 110px; left: 90%; top: 85%; animation-duration: 15s; animation-delay: 1.5s;  }
+.jamaah-particles span:nth-child(8)  { width: 240px; height: 240px; left: 2%;  top: 50%; animation-duration: 22s; animation-delay: 2.5s;  }
+
+@keyframes jamaah-float {
+  0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+  10%  { opacity: 0.25; }
+  50%  { transform: translateY(-80px) scale(1.1); opacity: 0.18; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-160px) scale(0.9); opacity: 0; }
+}
+
+/* Card */
+.jamaah-card {
+  position: relative;
+  text-align: center;
+  max-width: 680px;
+  width: 92%;
+  padding: 3.5rem 3rem;
+  border-radius: 28px;
+  background: rgba(255, 210, 0, 0.04);
+  border: 1px solid rgba(255, 210, 0, 0.3);
+  box-shadow:
+    0 0 0 1px rgba(255, 210, 0, 0.1),
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    inset 0 0 60px rgba(255, 210, 0, 0.04);
+  backdrop-filter: blur(12px);
+  animation: jamaah-appear 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes jamaah-appear {
+  from { transform: scale(0.88) translateY(24px); opacity: 0; }
+  to   { transform: scale(1) translateY(0);       opacity: 1; }
+}
+
+/* Top gold line accent */
+.jamaah-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, transparent, #ffd200, #ffaa00, #ffd200, transparent);
+  animation: shimmer-line 2.5s ease-in-out infinite;
+}
+
+@keyframes shimmer-line {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+/* Logo */
+.jamaah-mosque-logo img {
+  height: 90px;
+  margin-bottom: 1.2rem;
+  filter: drop-shadow(0 0 16px rgba(255, 210, 0, 0.4));
+  animation: logo-pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes logo-pulse {
+  0%   { filter: drop-shadow(0 0 10px rgba(255, 210, 0, 0.25)); }
+  100% { filter: drop-shadow(0 0 24px rgba(255, 210, 0, 0.55)); }
+}
+
+/* Arabic text */
+.jamaah-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #ffd200;
+  text-shadow: 0 0 20px rgba(255, 210, 0, 0.45);
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+  direction: rtl;
+  animation: jamaah-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes jamaah-glow {
+  0%   { text-shadow: 0 0 15px rgba(255, 210, 0, 0.3); }
+  100% { text-shadow: 0 0 35px rgba(255, 210, 0, 0.7), 0 0 6px rgba(255, 255, 255, 0.2); }
+}
+
+/* Main title */
+.jamaah-title {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  margin-bottom: 0.4rem;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* Prayer name */
+.jamaah-prayer-name {
+  font-size: 3.8rem;
+  font-weight: 900;
+  color: #ffd200;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(255, 210, 0, 0.5);
+  animation: jamaah-glow 2s ease-in-out infinite alternate;
+}
+
+/* Instruction */
+.jamaah-instruction {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 1.8rem;
+  font-style: italic;
+}
+
+/* Countdown wrap */
+.jamaah-countdown-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: rgba(255, 210, 0, 0.08);
+  border: 1px solid rgba(255, 210, 0, 0.2);
+  border-radius: 14px;
+  padding: 0.8rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.jamaah-countdown-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.jamaah-countdown {
+  font-family: var(--font-digital);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #ffd200;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px rgba(255, 210, 0, 0.4);
+}
+
+/* Skip/Close button */
+.btn-skip-jamaah {
+  background: rgba(255, 210, 0, 0.08);
+  border: 1px solid rgba(255, 210, 0, 0.35);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 0.7rem 2.5rem;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.btn-skip-jamaah:hover {
+  background: rgba(255, 210, 0, 0.2);
+  border-color: #ffd200;
+  color: #ffd200;
+}
+
